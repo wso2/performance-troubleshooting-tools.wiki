@@ -2,7 +2,7 @@
 
 Show top CPU consuming threads.
 
-Usage
+## Usage
 
 ```
 ./top-threads -h
@@ -19,7 +19,7 @@ top-threads -p <pid> [-n <number_of_threads>] [-x] [-o <output_directory>] [-t] 
 -h: Display this help.
 ```
 
-Example: Monitoring [highcpu sample program](https://github.com/chrishantha/sample-java-programs/tree/master/highcpu)
+## Example: Monitoring [highcpu sample program](https://github.com/chrishantha/sample-java-programs/tree/master/highcpu)
 
 ```
 ./top-threads -p `pgrep -f highcpu`
@@ -39,7 +39,7 @@ Thread dump saved: /tmp/top-threads.aKNeIx/1519209481871-thread-dump.txt
 Top threads saved: /tmp/top-threads.aKNeIx/1519209481871-top-threads.txt
 ```
 
-Example: Show thread stack trace
+## Example: Show thread stack trace
 
 ```
 ./top-threads -p `pgrep -f highcpu` -t
@@ -112,11 +112,13 @@ Thread dump saved: /tmp/top-threads.i1MYzA/1519209656311-thread-dump.txt
 Top threads saved: /tmp/top-threads.i1MYzA/1519209656311-top-threads.txt
 ```
 
-Example: Continuous monitoring using `watch` command
+## Example: Continuous monitoring using `watch` command
 
 ```
 watch -n 1 ./top-threads -p `pgrep -f highcpu` -o /tmp/highcpu-threads
 ```
 
-It's highly recommended to use `-o` option with a directory when using `watch` command
+It's highly recommended to use `-o` option with a directory when using `watch` command.
+
+The output directory can be later used with [`analyze-jstack-samples`](analyze-jstack-samples) command.
 
