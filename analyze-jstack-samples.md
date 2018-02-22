@@ -10,6 +10,8 @@ There are two reports.
 1. Stack Samples Count by Thread State (Default report)
 2. Average CPU Usage of Threads (using both thread dump and `ps` output)
 
+The first report also supports detecting Java level deadlocks.
+
 ## Usage
 
 ```
@@ -497,4 +499,46 @@ Avg %CPU  Thread Name
     2.59  "VM Thread"
 Avg %CPU  Thread Name
     1.75  "C2 CompilerThread1"
+```
+
+## Example: Deadlock detection when analyzing the `jstack-profiler` output from [deadlock sample program](https://github.com/chrishantha/sample-java-programs/tree/master/deadlock)
+
+If there are deadlocks found in the thread dumps, there will be a warning when analyzing the stack sample count.
+
+The path for the last thread dump with deadlock information is shown with the warning.
+
+
+```
+./analyze-jstack-samples -d /tmp/jstack-profiler.uDzOz2 -t
+Analysis completed.
+Thread State     Samples  Percentage
+BLOCKED              530      94.00%
+
+ Samples  Percentage  Stack Trace
+     530  100.00%     com.github.chrishantha.sample.deadlock.DeadlockApplication$SampleLockThread.run(
+                      DeadlockApplication.java:53)
+
+
+Thread State     Samples  Percentage
+WAITING               20       3.00%
+
+ Samples  Percentage  Stack Trace
+      10  50.00%      java.lang.Object.wait(Native Method);java.lang.ref.ReferenceQueue.remove(Referen
+                      ceQueue.java:143);java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:164);j
+                      ava.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:212)
+      10  50.00%      java.lang.Object.wait(Native Method);java.lang.Object.wait(Object.java:502);java
+                      .lang.ref.Reference.tryHandlePending(Reference.java:191);java.lang.ref.Reference
+                      $ReferenceHandler.run(Reference.java:153)
+
+
+Thread State     Samples  Percentage
+TIMED_WAITING         10       1.00%
+
+ Samples  Percentage  Stack Trace
+      10  100.00%     java.lang.Thread.sleep(Native Method);com.github.chrishantha.sample.deadlock.Dea
+                      dlockApplication.start(DeadlockApplication.java:72);com.github.chrishantha.sampl
+                      e.base.App.main(App.java:59)
+
+
+WARN: Found deadlock(s) in 10 thread dump(s). Refer thread dump: /tmp/jstack-profiler.uDzOz2/1519290041024-thread-dump.txt
 ```
