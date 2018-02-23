@@ -54,40 +54,40 @@ The '`;`' character is used to separate each method.
 By default, this shows the stack sample count by thread state.
 
 ```
-./analyze-jstack-samples -d /tmp/jstack-profiler.TbxkWJ 
+./analyze-jstack-samples -d /tmp/jstack-profiler.nGsppv 
 Analysis completed.
 Thread State     Samples  Percentage
-RUNNABLE             193      42.00%
+RUNNABLE             205      45.56%
 Thread State     Samples  Percentage
-BLOCKED               50      11.00%
+BLOCKED               38       8.44%
 Thread State     Samples  Percentage
-WAITING               60      13.00%
+WAITING               60      13.33%
 Thread State     Samples  Percentage
-TIMED_WAITING        147      32.00%
+TIMED_WAITING        147      32.67%
 ```
 
 ## Example: Show sample count with stack traces
 
 ```
-./analyze-jstack-samples -d /tmp/jstack-profiler.TbxkWJ -t
+./analyze-jstack-samples -d /tmp/jstack-profiler.nGsppv -t
 Analysis completed.
 Thread State     Samples  Percentage
-RUNNABLE             193      42.00%
+RUNNABLE             205      45.56%
 
  Samples  Percentage  Stack Trace
-      54  27.00%      java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
+      59      28.78%  java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
                       CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
                       .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
                       lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
                       rker.java:39);java.lang.Thread.run(Thread.java:748)
-      44  22.00%      java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
+      48      23.41%  java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
                       va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
                       shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
                       .run(Thread.java:748)
-      36  18.00%      java.lang.StrictMath.atan(Native Method);java.lang.Math.atan(Math.java:222);com.
+      33      16.10%  java.lang.StrictMath.atan(Native Method);java.lang.Math.atan(Math.java:222);com.
                       github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:32);java.lang.T
                       hread.run(Thread.java:748)
-      22  11.00%      sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
+      19       9.27%  sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
                       mplDigest(SHA.java:98);sun.security.provider.DigestBase.engineDigest(DigestBase.
                       java:181);sun.security.provider.DigestBase.engineDigest(DigestBase.java:160);jav
                       a.security.MessageDigest$Delegate.engineDigest(MessageDigest.java:592);java.secu
@@ -99,58 +99,59 @@ RUNNABLE             193      42.00%
                       468);java.util.UUID.randomUUID(UUID.java:145);com.github.chrishantha.sample.high
                       cpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread.run(Thread.java:74
                       8)
-       5  2.00%       sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun
-                      .security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.secur
-                      ity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Secur
-                      eRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145
-                      );com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39)
-                      ;java.lang.Thread.run(Thread.java:748)
+       8       3.90%  sun.misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259
+                      );sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1785);
+                      sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1738);su
+                      n.misc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);java.lang.Dou
+                      ble.toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecimal.java:1274)
+                      ;com.github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:36);java.l
+                      ang.Thread.run(Thread.java:748)
 
 
 Thread State     Samples  Percentage
-BLOCKED               50      11.00%
+BLOCKED               38       8.44%
 
  Samples  Percentage  Stack Trace
-      41  82.00%      sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
+      26      68.42%  sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
                       curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
                       ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
                       ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
                       m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
                       github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
                       lang.Thread.run(Thread.java:748)
-       8  16.00%      sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:543);sun
+      11      28.95%  sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:543);sun
                       .security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.secur
                       ity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Secur
                       eRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145
                       );com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39)
                       ;java.lang.Thread.run(Thread.java:748)
-       1  2.00%       java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
-                      va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
-                      shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
-                      .run(Thread.java:748)
+       1       2.63%  java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
+                      CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
+                      .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
+                      lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
+                      rker.java:39);java.lang.Thread.run(Thread.java:748)
 
 
 Thread State     Samples  Percentage
-WAITING               60      13.00%
+WAITING               60      13.33%
 
  Samples  Percentage  Stack Trace
-      30  50.00%      java.lang.Object.wait(Native Method);java.lang.ref.ReferenceQueue.remove(Referen
+      30      50.00%  java.lang.Object.wait(Native Method);java.lang.ref.ReferenceQueue.remove(Referen
                       ceQueue.java:143);java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:164);j
                       ava.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:212)
-      30  50.00%      java.lang.Object.wait(Native Method);java.lang.Object.wait(Object.java:502);java
+      30      50.00%  java.lang.Object.wait(Native Method);java.lang.Object.wait(Object.java:502);java
                       .lang.ref.Reference.tryHandlePending(Reference.java:191);java.lang.ref.Reference
                       $ReferenceHandler.run(Reference.java:153)
 
 
 Thread State     Samples  Percentage
-TIMED_WAITING        147      32.00%
+TIMED_WAITING        147      32.67%
 
  Samples  Percentage  Stack Trace
-     117  79.00%      java.lang.Thread.sleep(Native Method);com.github.chrishantha.sample.highcpu.Slee
+     117      79.59%  java.lang.Thread.sleep(Native Method);com.github.chrishantha.sample.highcpu.Slee
                       pingWorker.run(SleepingWorker.java:33);java.lang.Thread.run(Thread.java:748)
-      30  20.00%      java.lang.Object.wait(Native Method);java.util.TimerThread.mainLoop(Timer.java:5
+      30      20.41%  java.lang.Object.wait(Native Method);java.util.TimerThread.mainLoop(Timer.java:5
                       52);java.util.TimerThread.run(Timer.java:505)
-
 
 
 ```
@@ -161,116 +162,105 @@ This report uses the CPU usage from individual `ps` command outputs to calculate
 thread.
 
 ```
-./analyze-jstack-samples -d /tmp/jstack-profiler.TbxkWJ -u
+./analyze-jstack-samples -d /tmp/jstack-profiler.nGsppv -u
 Analysis completed.
 Avg %CPU  Thread Name
-   54.12  "Thread 0: Math"
-   52.33  "Thread 1: Math"
-   36.67  "Thread 5: Hashing"
-   36.29  "Thread 0: Hashing"
-   36.23  "Thread 3: Hashing"
-   36.09  "Thread 1: Hashing"
-   35.74  "Thread 4: Hashing"
-   35.30  "Thread 2: Hashing"
-    2.59  "VM Thread"
-    1.75  "C2 CompilerThread1"
+   52.16  "Thread 1: Math"
+   51.04  "Thread 0: Math"
+   38.05  "Thread 0: Hashing"
+   37.20  "Thread 2: Hashing"
+   37.02  "Thread 5: Hashing"
+   36.55  "Thread 1: Hashing"
+   36.44  "Thread 4: Hashing"
+   36.29  "Thread 3: Hashing"
+    2.31  "VM Thread"
+    1.16  "C2 CompilerThread0"
 ```
 
 ## Example: Average CPU Usage of Threads with stack traces
 
 ```
-./analyze-jstack-samples -d /tmp/jstack-profiler.TbxkWJ -u -t
+./analyze-jstack-samples -d /tmp/jstack-profiler.nGsppv -u -t
 Analysis completed.
 Avg %CPU  Thread Name
-   54.12  "Thread 0: Math"
+   52.16  "Thread 1: Math"
 
  Samples  Percentage  State       Stack Trace
-      19      65.00%  RUNNABLE    java.lang.StrictMath.atan(Native Method);java.lang.Math.atan(Math.java:222);com.
+      14      48.28%  RUNNABLE    java.lang.StrictMath.atan(Native Method);java.lang.Math.atan(Math.java:222);com.
                                   github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:32);java.lang.T
                                   hread.run(Thread.java:748)
-       2       6.00%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259
+       5      17.24%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259
                                   );sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1785);
                                   sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1738);su
                                   n.misc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);java.lang.Dou
                                   ble.toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecimal.java:1274)
                                   ;com.github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:36);java.l
                                   ang.Thread.run(Thread.java:748)
-       1       3.00%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.dtoa(FloatingDecimal.java:760);sun.
-                                  misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259);su
-                                  n.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1785);sun.
-                                  misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1738);sun.mi
-                                  sc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);java.lang.Double.
-                                  toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecimal.java:1274);com
-                                  .github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:36);java.lang.
-                                  Thread.run(Thread.java:748)
-       1       3.00%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.dtoa(FloatingDecimal.java:702);sun.
-                                  misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259);su
-                                  n.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1785);sun.
-                                  misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1738);sun.mi
-                                  sc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);java.lang.Double.
-                                  toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecimal.java:1274);com
-                                  .github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:36);java.lang.
-                                  Thread.run(Thread.java:748)
-       1       3.00%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.dtoa(FloatingDecimal.java:700);sun.
-                                  misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259);su
-                                  n.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1785);sun.
-                                  misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1738);sun.mi
-                                  sc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);java.lang.Double.
-                                  toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecimal.java:1274);com
-                                  .github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:34);java.lang.
-                                  Thread.run(Thread.java:748)
-
-
-Avg %CPU  Thread Name
-   52.33  "Thread 1: Math"
-
- Samples  Percentage  State       Stack Trace
-      17      58.00%  RUNNABLE    java.lang.StrictMath.atan(Native Method);java.lang.Math.atan(Math.java:222);com.
-                                  github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:32);java.lang.T
-                                  hread.run(Thread.java:748)
-       3      10.00%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259
-                                  );sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1785);
-                                  sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1738);su
-                                  n.misc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);java.lang.Dou
-                                  ble.toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecimal.java:1274)
-                                  ;com.github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:36);java.l
-                                  ang.Thread.run(Thread.java:748)
-       2       6.00%  RUNNABLE    java.math.BigDecimal.valueOf(BigDecimal.java:1242);java.math.BigDecimal.add(BigD
-                                  ecimal.java:4483);java.math.BigDecimal.add(BigDecimal.java:1295);com.github.chri
-                                  shantha.sample.highcpu.MathWorker.run(MathWorker.java:34);java.lang.Thread.run(T
-                                  hread.java:748)
-       2       6.00%  RUNNABLE    java.math.BigDecimal.<init>(BigDecimal.java:383);java.math.BigDecimal.<init>(Big
-                                  Decimal.java:806);java.math.BigDecimal.valueOf(BigDecimal.java:1274);com.github.
-                                  chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:36);java.lang.Thread.r
-                                  un(Thread.java:748)
-       1       3.00%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.toJavaFormatString(FloatingDecimal.
+       2       6.90%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.toJavaFormatString(FloatingDecimal.
                                   java:301);sun.misc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);j
                                   ava.lang.Double.toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecima
                                   l.java:1274);com.github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.jav
-                                  a:34);java.lang.Thread.run(Thread.java:748)
+                                  a:36);java.lang.Thread.run(Thread.java:748)
+       2       6.90%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259
+                                  );sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1785);
+                                  sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1738);su
+                                  n.misc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);java.lang.Dou
+                                  ble.toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecimal.java:1274)
+                                  ;com.github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:34);java.l
+                                  ang.Thread.run(Thread.java:748)
+       2       6.90%  RUNNABLE    java.math.BigDecimal.<init>(BigDecimal.java:383);java.math.BigDecimal.<init>(Big
+                                  Decimal.java:806);java.math.BigDecimal.valueOf(BigDecimal.java:1274);com.github.
+                                  chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:36);java.lang.Thread.r
+                                  un(Thread.java:748)
 
 
 Avg %CPU  Thread Name
-   36.67  "Thread 5: Hashing"
+   51.04  "Thread 0: Math"
 
  Samples  Percentage  State       Stack Trace
-      11      37.00%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
+      19      65.52%  RUNNABLE    java.lang.StrictMath.atan(Native Method);java.lang.Math.atan(Math.java:222);com.
+                                  github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:32);java.lang.T
+                                  hread.run(Thread.java:748)
+       3      10.34%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259
+                                  );sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1785);
+                                  sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1738);su
+                                  n.misc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);java.lang.Dou
+                                  ble.toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecimal.java:1274)
+                                  ;com.github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:36);java.l
+                                  ang.Thread.run(Thread.java:748)
+       3      10.34%  RUNNABLE    sun.misc.FloatingDecimal$BinaryToASCIIBuffer.access$100(FloatingDecimal.java:259
+                                  );sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1785);
+                                  sun.misc.FloatingDecimal.getBinaryToASCIIConverter(FloatingDecimal.java:1738);su
+                                  n.misc.FloatingDecimal.toJavaFormatString(FloatingDecimal.java:70);java.lang.Dou
+                                  ble.toString(Double.java:204);java.math.BigDecimal.valueOf(BigDecimal.java:1274)
+                                  ;com.github.chrishantha.sample.highcpu.MathWorker.run(MathWorker.java:34);java.l
+                                  ang.Thread.run(Thread.java:748)
+       2       6.90%  RUNNABLE    java.lang.String.toCharArray(String.java:2899);java.math.BigDecimal.<init>(BigDe
+                                  cimal.java:806);java.math.BigDecimal.valueOf(BigDecimal.java:1274);com.github.ch
+                                  rishantha.sample.highcpu.MathWorker.run(MathWorker.java:34);java.lang.Thread.run
+                                  (Thread.java:748)
+       1       3.45%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
+                                  va:207);sun.misc.FloatingDecimal$BinaryToASCIIBuffer.toJavaFormatString(Floating
+                                  Decimal.java:302);sun.misc.FloatingDecimal.toJavaFormatString(FloatingDecimal.ja
+                                  va:70);java.lang.Double.toString(Double.java:204);java.math.BigDecimal.valueOf(B
+                                  igDecimal.java:1274);com.github.chrishantha.sample.highcpu.MathWorker.run(MathWo
+                                  rker.java:36);java.lang.Thread.run(Thread.java:748)
+
+
+Avg %CPU  Thread Name
+   38.05  "Thread 0: Hashing"
+
+ Samples  Percentage  State       Stack Trace
+      12      41.38%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
                                   CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
                                   .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
                                   lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
                                   rker.java:39);java.lang.Thread.run(Thread.java:748)
-      10      34.00%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
-                                  curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
-                                  ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
-                                  ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
-                                  m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
-                                  github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
-                                  lang.Thread.run(Thread.java:748)
-       5      17.00%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
+       5      17.24%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
                                   va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
                                   shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
                                   .run(Thread.java:748)
-       3      10.00%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
+       4      13.79%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
                                   mplDigest(SHA.java:98);sun.security.provider.DigestBase.engineDigest(DigestBase.
                                   java:181);sun.security.provider.DigestBase.engineDigest(DigestBase.java:160);jav
                                   a.security.MessageDigest$Delegate.engineDigest(MessageDigest.java:592);java.secu
@@ -282,7 +272,14 @@ Avg %CPU  Thread Name
                                   468);java.util.UUID.randomUUID(UUID.java:145);com.github.chrishantha.sample.high
                                   cpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread.run(Thread.java:74
                                   8)
-       1       3.00%  RUNNABLE    sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun
+       4      13.79%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
+                                  curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
+                                  ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
+                                  ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
+                                  m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
+                                  github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
+                                  lang.Thread.run(Thread.java:748)
+       3      10.34%  BLOCKED     sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:543);sun
                                   .security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.secur
                                   ity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Secur
                                   eRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145
@@ -291,26 +288,19 @@ Avg %CPU  Thread Name
 
 
 Avg %CPU  Thread Name
-   36.29  "Thread 0: Hashing"
+   37.20  "Thread 2: Hashing"
 
  Samples  Percentage  State       Stack Trace
-       9      31.00%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
+      10      34.48%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
                                   va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
                                   shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
                                   .run(Thread.java:748)
-       8      27.00%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
+      10      34.48%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
                                   CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
                                   .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
                                   lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
                                   rker.java:39);java.lang.Thread.run(Thread.java:748)
-       7      24.00%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
-                                  curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
-                                  ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
-                                  ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
-                                  m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
-                                  github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
-                                  lang.Thread.run(Thread.java:748)
-       3      10.00%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
+       7      24.14%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
                                   mplDigest(SHA.java:98);sun.security.provider.DigestBase.engineDigest(DigestBase.
                                   java:181);sun.security.provider.DigestBase.engineDigest(DigestBase.java:160);jav
                                   a.security.MessageDigest$Delegate.engineDigest(MessageDigest.java:592);java.secu
@@ -322,7 +312,52 @@ Avg %CPU  Thread Name
                                   468);java.util.UUID.randomUUID(UUID.java:145);com.github.chrishantha.sample.high
                                   cpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread.run(Thread.java:74
                                   8)
-       1       3.00%  RUNNABLE    sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun
+       1       3.45%  RUNNABLE    sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun
+                                  .security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.secur
+                                  ity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Secur
+                                  eRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145
+                                  );com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39)
+                                  ;java.lang.Thread.run(Thread.java:748)
+       1       3.45%  RUNNABLE    sun.security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.se
+                                  curity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Se
+                                  cureRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:
+                                  145);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:
+                                  39);java.lang.Thread.run(Thread.java:748)
+
+
+Avg %CPU  Thread Name
+   37.02  "Thread 5: Hashing"
+
+ Samples  Percentage  State       Stack Trace
+       9      31.03%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
+                                  va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
+                                  shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
+                                  .run(Thread.java:748)
+       7      24.14%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
+                                  CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
+                                  .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
+                                  lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
+                                  rker.java:39);java.lang.Thread.run(Thread.java:748)
+       5      17.24%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
+                                  curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
+                                  ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
+                                  ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
+                                  m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
+                                  github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
+                                  lang.Thread.run(Thread.java:748)
+       3      10.34%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
+                                  mplDigest(SHA.java:98);sun.security.provider.DigestBase.engineDigest(DigestBase.
+                                  java:181);sun.security.provider.DigestBase.engineDigest(DigestBase.java:160);jav
+                                  a.security.MessageDigest$Delegate.engineDigest(MessageDigest.java:592);java.secu
+                                  rity.MessageDigest.digest(MessageDigest.java:365);sun.security.provider.SecureRa
+                                  ndom.engineNextBytes(SecureRandom.java:244);sun.security.provider.NativePRNG$Ran
+                                  domIO.implNextBytes(NativePRNG.java:534);sun.security.provider.NativePRNG$Random
+                                  IO.access$400(NativePRNG.java:331);sun.security.provider.NativePRNG.engineNextBy
+                                  tes(NativePRNG.java:220);java.security.SecureRandom.nextBytes(SecureRandom.java:
+                                  468);java.util.UUID.randomUUID(UUID.java:145);com.github.chrishantha.sample.high
+                                  cpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread.run(Thread.java:74
+                                  8)
+       2       6.90%  BLOCKED     sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:543);sun
                                   .security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.secur
                                   ity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Secur
                                   eRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145
@@ -331,19 +366,26 @@ Avg %CPU  Thread Name
 
 
 Avg %CPU  Thread Name
-   36.23  "Thread 3: Hashing"
+   36.55  "Thread 1: Hashing"
 
  Samples  Percentage  State       Stack Trace
-      12      41.00%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
+      10      34.48%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
+                                  va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
+                                  shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
+                                  .run(Thread.java:748)
+       9      31.03%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
                                   CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
                                   .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
                                   lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
                                   rker.java:39);java.lang.Thread.run(Thread.java:748)
-       8      27.00%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
-                                  va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
-                                  shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
-                                  .run(Thread.java:748)
-       4      13.00%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
+       5      17.24%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
+                                  curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
+                                  ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
+                                  ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
+                                  m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
+                                  github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
+                                  lang.Thread.run(Thread.java:748)
+       2       6.90%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
                                   mplDigest(SHA.java:98);sun.security.provider.DigestBase.engineDigest(DigestBase.
                                   java:181);sun.security.provider.DigestBase.engineDigest(DigestBase.java:160);jav
                                   a.security.MessageDigest$Delegate.engineDigest(MessageDigest.java:592);java.secu
@@ -355,14 +397,7 @@ Avg %CPU  Thread Name
                                   468);java.util.UUID.randomUUID(UUID.java:145);com.github.chrishantha.sample.high
                                   cpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread.run(Thread.java:74
                                   8)
-       4      13.00%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
-                                  curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
-                                  ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
-                                  ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
-                                  m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
-                                  github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
-                                  lang.Thread.run(Thread.java:748)
-       2       6.00%  BLOCKED     sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:543);sun
+       2       6.90%  BLOCKED     sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:543);sun
                                   .security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.secur
                                   ity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Secur
                                   eRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145
@@ -371,26 +406,26 @@ Avg %CPU  Thread Name
 
 
 Avg %CPU  Thread Name
-   36.09  "Thread 1: Hashing"
+   36.44  "Thread 4: Hashing"
 
  Samples  Percentage  State       Stack Trace
-      10      34.00%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
+      12      41.38%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
                                   CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
                                   .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
                                   lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
                                   rker.java:39);java.lang.Thread.run(Thread.java:748)
-       9      31.00%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
+       7      24.14%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
                                   va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
                                   shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
                                   .run(Thread.java:748)
-       7      24.00%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
+       5      17.24%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
                                   curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
                                   ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
                                   ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
                                   m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
                                   github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
                                   lang.Thread.run(Thread.java:748)
-       2       6.00%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
+       2       6.90%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
                                   mplDigest(SHA.java:98);sun.security.provider.DigestBase.engineDigest(DigestBase.
                                   java:181);sun.security.provider.DigestBase.engineDigest(DigestBase.java:160);jav
                                   a.security.MessageDigest$Delegate.engineDigest(MessageDigest.java:592);java.secu
@@ -402,7 +437,7 @@ Avg %CPU  Thread Name
                                   468);java.util.UUID.randomUUID(UUID.java:145);com.github.chrishantha.sample.high
                                   cpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread.run(Thread.java:74
                                   8)
-       2       6.00%  BLOCKED     sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:543);sun
+       2       6.90%  BLOCKED     sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:543);sun
                                   .security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.secur
                                   ity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Secur
                                   eRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145
@@ -411,38 +446,32 @@ Avg %CPU  Thread Name
 
 
 Avg %CPU  Thread Name
-   35.74  "Thread 4: Hashing"
+   36.29  "Thread 3: Hashing"
 
  Samples  Percentage  State       Stack Trace
-       9      31.00%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
+       9      31.03%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
+                                  CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
+                                  .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
+                                  lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
+                                  rker.java:39);java.lang.Thread.run(Thread.java:748)
+       7      24.14%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
+                                  va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
+                                  shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
+                                  .run(Thread.java:748)
+       6      20.69%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
                                   curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
                                   ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
                                   ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
                                   m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
                                   github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
                                   lang.Thread.run(Thread.java:748)
-       6      20.00%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
-                                  CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
-                                  .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
-                                  lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
-                                  rker.java:39);java.lang.Thread.run(Thread.java:748)
-       5      17.00%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
-                                  va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
-                                  shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
-                                  .run(Thread.java:748)
-       3      10.00%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
-                                  mplDigest(SHA.java:98);sun.security.provider.DigestBase.engineDigest(DigestBase.
-                                  java:181);sun.security.provider.DigestBase.engineDigest(DigestBase.java:160);jav
-                                  a.security.MessageDigest$Delegate.engineDigest(MessageDigest.java:592);java.secu
-                                  rity.MessageDigest.digest(MessageDigest.java:365);sun.security.provider.SecureRa
-                                  ndom.engineNextBytes(SecureRandom.java:244);sun.security.provider.NativePRNG$Ran
-                                  domIO.implNextBytes(NativePRNG.java:534);sun.security.provider.NativePRNG$Random
-                                  IO.access$400(NativePRNG.java:331);sun.security.provider.NativePRNG.engineNextBy
-                                  tes(NativePRNG.java:220);java.security.SecureRandom.nextBytes(SecureRandom.java:
-                                  468);java.util.UUID.randomUUID(UUID.java:145);com.github.chrishantha.sample.high
-                                  cpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread.run(Thread.java:74
-                                  8)
-       2       6.00%  RUNNABLE    sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun
+       2       6.90%  RUNNABLE    sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun
+                                  .security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.secur
+                                  ity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Secur
+                                  eRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145
+                                  );com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39)
+                                  ;java.lang.Thread.run(Thread.java:748)
+       2       6.90%  BLOCKED     sun.security.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:543);sun
                                   .security.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.secur
                                   ity.provider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.Secur
                                   eRandom.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145
@@ -451,54 +480,9 @@ Avg %CPU  Thread Name
 
 
 Avg %CPU  Thread Name
-   35.30  "Thread 2: Hashing"
-
- Samples  Percentage  State       Stack Trace
-       8      27.00%  RUNNABLE    java.util.Arrays.copyOfRange(Arrays.java:3664);java.lang.String.<init>(String.ja
-                                  va:207);java.lang.StringBuilder.toString(StringBuilder.java:407);com.github.chri
-                                  shantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread
-                                  .run(Thread.java:748)
-       7      24.00%  RUNNABLE    sun.security.provider.SHA.implCompress(SHA.java:117);sun.security.provider.SHA.i
-                                  mplDigest(SHA.java:98);sun.security.provider.DigestBase.engineDigest(DigestBase.
-                                  java:181);sun.security.provider.DigestBase.engineDigest(DigestBase.java:160);jav
-                                  a.security.MessageDigest$Delegate.engineDigest(MessageDigest.java:592);java.secu
-                                  rity.MessageDigest.digest(MessageDigest.java:365);sun.security.provider.SecureRa
-                                  ndom.engineNextBytes(SecureRandom.java:244);sun.security.provider.NativePRNG$Ran
-                                  domIO.implNextBytes(NativePRNG.java:534);sun.security.provider.NativePRNG$Random
-                                  IO.access$400(NativePRNG.java:331);sun.security.provider.NativePRNG.engineNextBy
-                                  tes(NativePRNG.java:220);java.security.SecureRandom.nextBytes(SecureRandom.java:
-                                  468);java.util.UUID.randomUUID(UUID.java:145);com.github.chrishantha.sample.high
-                                  cpu.HashingWorker.run(HashingWorker.java:39);java.lang.Thread.run(Thread.java:74
-                                  8)
-       7      24.00%  RUNNABLE    java.util.Arrays.copyOf(Arrays.java:3332);java.lang.AbstractStringBuilder.ensure
-                                  CapacityInternal(AbstractStringBuilder.java:124);java.lang.AbstractStringBuilder
-                                  .append(AbstractStringBuilder.java:448);java.lang.StringBuilder.append(StringBui
-                                  lder.java:136);com.github.chrishantha.sample.highcpu.HashingWorker.run(HashingWo
-                                  rker.java:39);java.lang.Thread.run(Thread.java:748)
-       4      13.00%  BLOCKED     sun.security.provider.SecureRandom.engineNextBytes(SecureRandom.java:215);sun.se
-                                  curity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.secur
-                                  ity.provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.pr
-                                  ovider.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRando
-                                  m.nextBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.
-                                  github.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.
-                                  lang.Thread.run(Thread.java:748)
-       1       3.00%  RUNNABLE    sun.security.provider.SHA.implDigest(SHA.java:98);sun.security.provider.DigestBa
-                                  se.engineDigest(DigestBase.java:181);sun.security.provider.DigestBase.engineDige
-                                  st(DigestBase.java:160);java.security.MessageDigest$Delegate.engineDigest(Messag
-                                  eDigest.java:592);java.security.MessageDigest.digest(MessageDigest.java:365);sun
-                                  .security.provider.SecureRandom.engineNextBytes(SecureRandom.java:244);sun.secur
-                                  ity.provider.NativePRNG$RandomIO.implNextBytes(NativePRNG.java:534);sun.security
-                                  .provider.NativePRNG$RandomIO.access$400(NativePRNG.java:331);sun.security.provi
-                                  der.NativePRNG.engineNextBytes(NativePRNG.java:220);java.security.SecureRandom.n
-                                  extBytes(SecureRandom.java:468);java.util.UUID.randomUUID(UUID.java:145);com.git
-                                  hub.chrishantha.sample.highcpu.HashingWorker.run(HashingWorker.java:39);java.lan
-                                  g.Thread.run(Thread.java:748)
-
-
+    2.31  "VM Thread"
 Avg %CPU  Thread Name
-    2.59  "VM Thread"
-Avg %CPU  Thread Name
-    1.75  "C2 CompilerThread1"
+    1.16  "C2 CompilerThread0"
 ```
 
 ## Example: Deadlock detection when analyzing the `jstack-profiler` output from [deadlock sample program](https://github.com/chrishantha/sample-java-programs/tree/master/deadlock)
@@ -507,38 +491,52 @@ If there are deadlocks found in the thread dumps, there will be a warning when a
 
 The path for the last thread dump with deadlock information is shown with the warning.
 
-
 ```
-./analyze-jstack-samples -d /tmp/jstack-profiler.uDzOz2 -t
+./analyze-jstack-samples -d /tmp/jstack-profiler.dIP5Tp
 Analysis completed.
 Thread State     Samples  Percentage
-BLOCKED              530      94.00%
+BLOCKED               94      74.60%
+Thread State     Samples  Percentage
+WAITING               20      15.87%
+Thread State     Samples  Percentage
+TIMED_WAITING         12       9.52%
+WARN: Found deadlock(s) in 10 thread dump(s). Refer thread dump: /tmp/jstack-profiler.dIP5Tp/1519362680437-thread-dump.txt
+```
+With stack traces:
+
+```
+./analyze-jstack-samples -d /tmp/jstack-profiler.dIP5Tp -t
+Analysis completed.
+Thread State     Samples  Percentage
+BLOCKED               94      74.60%
 
  Samples  Percentage  Stack Trace
-     530  100.00%     com.github.chrishantha.sample.deadlock.DeadlockApplication$SampleLockThread.run(
+      94     100.00%  com.github.chrishantha.sample.deadlock.DeadlockApplication$SampleLockThread.run(
                       DeadlockApplication.java:53)
 
 
 Thread State     Samples  Percentage
-WAITING               20       3.00%
+WAITING               20      15.87%
 
  Samples  Percentage  Stack Trace
-      10  50.00%      java.lang.Object.wait(Native Method);java.lang.ref.ReferenceQueue.remove(Referen
+      10      50.00%  java.lang.Object.wait(Native Method);java.lang.ref.ReferenceQueue.remove(Referen
                       ceQueue.java:143);java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:164);j
                       ava.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:212)
-      10  50.00%      java.lang.Object.wait(Native Method);java.lang.Object.wait(Object.java:502);java
+      10      50.00%  java.lang.Object.wait(Native Method);java.lang.Object.wait(Object.java:502);java
                       .lang.ref.Reference.tryHandlePending(Reference.java:191);java.lang.ref.Reference
                       $ReferenceHandler.run(Reference.java:153)
 
 
 Thread State     Samples  Percentage
-TIMED_WAITING         10       1.00%
+TIMED_WAITING         12       9.52%
 
  Samples  Percentage  Stack Trace
-      10  100.00%     java.lang.Thread.sleep(Native Method);com.github.chrishantha.sample.deadlock.Dea
+      10      83.33%  java.lang.Thread.sleep(Native Method);com.github.chrishantha.sample.deadlock.Dea
                       dlockApplication.start(DeadlockApplication.java:72);com.github.chrishantha.sampl
                       e.base.App.main(App.java:59)
+       2      16.67%  java.lang.Thread.sleep(Native Method);com.github.chrishantha.sample.deadlock.Dea
+                      dlockApplication$SampleLockThread.run(DeadlockApplication.java:46)
 
 
-WARN: Found deadlock(s) in 10 thread dump(s). Refer thread dump: /tmp/jstack-profiler.uDzOz2/1519290041024-thread-dump.txt
+WARN: Found deadlock(s) in 10 thread dump(s). Refer thread dump: /tmp/jstack-profiler.dIP5Tp/1519362680437-thread-dump.txt
 ```
